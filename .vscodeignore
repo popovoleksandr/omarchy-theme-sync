@@ -1,0 +1,5 @@
+scripts/**
+*.vsix
+.gitignore
+.vscode/**
+node_modules/**

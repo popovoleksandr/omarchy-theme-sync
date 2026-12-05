@@ -1,0 +1,94 @@
+{
+  "name": "omarchy-theme-sync",
+  "displayName": "Omarchy Theme Sync",
+  "description": "A color theme that follows your active Omarchy theme, live: switch themes in Omarchy and the editor recolors with it.",
+  "version": "0.1.0",
+  "publisher": "oleksandrpopov",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "omarchy",
+    "hyprland",
+    "theme",
+    "color theme",
+    "sync"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "id": "Omarchy Sync Dark",
+        "label": "Omarchy Sync Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/omarchy-sync-dark.json",
+        "_watch": true
+      },
+      {
+        "id": "Omarchy Sync Light",
+        "label": "Omarchy Sync Light",
+        "uiTheme": "vs",
+        "path": "./themes/omarchy-sync-light.json",
+        "_watch": true
+      }
+    ],
+    "commands": [
+      {
+        "command": "omarchyThemeSync.use",
+        "title": "Use Omarchy Theme",
+        "category": "Omarchy"
+      },
+      {
+        "command": "omarchyThemeSync.regenerate",
+        "title": "Regenerate Theme from Omarchy Colors",
+        "category": "Omarchy"
+      }
+    ],
+    "configuration": {
+      "title": "Omarchy Theme Sync",
+      "properties": {
+        "omarchyThemeSync.colorsFile": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Path to the Omarchy `colors.toml` to follow. Empty uses the active theme, `~/.local/state/omarchy/current/theme/colors.toml`."
+        },
+        "omarchyThemeSync.autoSwitchVariant": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "When Omarchy switches between a dark and a light theme, switch between **Omarchy Sync Dark** and **Omarchy Sync Light** to match. Ignored while `#window.autoDetectColorScheme#` is on."
+        },
+        "omarchyThemeSync.flat": {
+          "type": "boolean",
+          "default": false,
+          "description": "Give the side bar, activity bar, title bar and status bar the editor background instead of Omarchy's darker background."
+        },
+        "omarchyThemeSync.italicComments": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show comments in italics."
+        },
+        "omarchyThemeSync.italicKeywords": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show keywords in italics."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "generate": "node scripts/generate.js",
+    "check": "node scripts/check.js",
+    "vscode:prepublish": "node scripts/generate.js",
+    "package": "npx --yes @vscode/vsce package --allow-missing-repository"
+  }
+}
