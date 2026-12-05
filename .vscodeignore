@@ -3,3 +3,4 @@ scripts/**
 .gitignore
 .vscode/**
 node_modules/**
+images/*.svg

@@ -3,8 +3,21 @@
   "displayName": "Omarchy Theme Sync",
   "description": "A color theme that follows your active Omarchy theme, live: switch themes in Omarchy and the editor recolors with it.",
   "version": "0.1.0",
-  "publisher": "oleksandrpopov",
+  "publisher": "popovoleksandr",
   "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1a1b26",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/popovoleksandr/omarchy-theme-sync.git"
+  },
+  "bugs": {
+    "url": "https://github.com/popovoleksandr/omarchy-theme-sync/issues"
+  },
+  "homepage": "https://github.com/popovoleksandr/omarchy-theme-sync#readme",
   "engines": {
     "vscode": "^1.75.0"
   },
@@ -89,6 +102,6 @@
     "generate": "node scripts/generate.js",
     "check": "node scripts/check.js",
     "vscode:prepublish": "node scripts/generate.js",
-    "package": "npx --yes @vscode/vsce package --allow-missing-repository"
+    "package": "npx --yes @vscode/vsce package"
   }
 }
